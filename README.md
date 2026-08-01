@@ -1,45 +1,62 @@
 # 🏦 Banking Data Analytics
 
-An end-to-end Banking Data Analytics project that demonstrates relational database design, SQL querying, data validation, exploratory data analysis (EDA), and business insight generation using PostgreSQL and Python.
+An end-to-end Banking Data Analytics project that demonstrates relational database design, SQL querying, data validation, exploratory data analysis (EDA), business intelligence, and dashboard development using PostgreSQL, Python, and Power BI.
 
 ---
 
 ## 📌 Project Overview
 
-This project simulates a real-world banking environment by creating a normalized PostgreSQL database containing customer, account, and transaction information. The dataset is analyzed using SQL and Python to uncover meaningful business insights through data validation, aggregation, and visualization.
+This project simulates a real-world banking system by designing a normalized PostgreSQL database containing customers, accounts, and transactions.
+
+The generated banking dataset is validated using Python, analyzed with SQL and Pandas, and visualized through both Python charts and an interactive Power BI dashboard to uncover meaningful business insights.
 
 ---
 
-## 🎯 Objectives
+## 🎯 Project Objectives
 
-- Design a normalized relational database.
-- Generate realistic banking data.
-- Validate data quality and integrity.
-- Analyze customer and transaction behavior.
-- Produce business insights using SQL and Python.
-- Create visualizations to support decision-making.
-
----
-
-## 🛠️ Tech Stack
-
-| Technology       | Purpose                             |
-| ---------------- | ----------------------------------- |
-| PostgreSQL       | Database Design & SQL Queries       |
-| SQL              | Data Extraction & Business Analysis |
-| Python           | Data Validation & Analysis          |
-| Pandas           | Data Cleaning & Manipulation        |
-| NumPy            | Numerical Operations                |
-| Matplotlib       | Data Visualization                  |
-| Jupyter Notebook | Interactive Analysis                |
-| VS Code          | Development Environment             |
+- Design a normalized relational database
+- Generate realistic banking data
+- Validate data quality and integrity
+- Perform exploratory data analysis
+- Identify business insights
+- Build an interactive Power BI dashboard
 
 ---
 
-## 📂 Project Structure
+## 📊 Dataset Summary
+
+| Dataset      | Records |
+| ------------ | ------: |
+| Customers    |     200 |
+| Accounts     |     291 |
+| Transactions |    1000 |
+
+---
+
+## 🛠 Tech Stack
+
+| Technology       | Purpose                      |
+| ---------------- | ---------------------------- |
+| PostgreSQL       | Database Design              |
+| SQL              | Data Manipulation & Analysis |
+| Python           | Data Validation & EDA        |
+| Pandas           | Data Processing              |
+| NumPy            | Numerical Operations         |
+| Matplotlib       | Visualization                |
+| Jupyter Notebook | Analysis                     |
+| Power BI         | Interactive Dashboard        |
+| VS Code          | Development Environment      |
+
+---
+
+# 📂 Project Structure
 
 ```text
 Banking-Data-Analytics/
+
+│
+├── Dashboard/
+│   └── banking_data_analytics.pbix
 │
 ├── data/
 │   ├── customers.csv
@@ -47,13 +64,14 @@ Banking-Data-Analytics/
 │   └── transactions.csv
 │
 ├── images/
-│   ├── customer_distribution_city.png
 │   ├── account_type_distribution.png
-│   ├── credit_vs_debit.png
-│   ├── yearly_transaction_trend.png
-│   ├── top_10_customers.png
+│   ├── banking_analysis_dashboard.png
 │   ├── city_transaction_volume.png
-│   └── most_common_services.png
+│   ├── credit_vs_debit.png
+│   ├── customer_distribution.png
+│   ├── most_common_services.png
+│   ├── top_10_customers.png
+│   └── yearly_transaction.png
 │
 ├── notebooks/
 │   ├── 01_data_validation.ipynb
@@ -63,18 +81,16 @@ Banking-Data-Analytics/
 │   ├── 01_create_tables.sql
 │   ├── 02_insert_customers.sql
 │   ├── 03_insert_accounts.sql
-│   ├── 04_insert_transactions.sql
-│   └── 05_business_queries.sql
+│   └── 04_insert_transactions.sql
 │
-├── README.md
-└── requirements.txt
+└── README.md
 ```
 
 ---
 
-## 🗄️ Database Schema
+# 🗄 Database Schema
 
-The project contains three relational tables:
+The project consists of three normalized tables.
 
 ### Customers
 
@@ -90,13 +106,13 @@ Stores customer demographic information.
 
 ### Accounts
 
-Stores banking account information.
+Stores account details.
 
 - Account ID
-- Customer ID (Foreign Key)
+- Customer ID
 - Account Number
 - Account Type
-- Open Date
+- Opening Date
 - Balance
 
 ### Transactions
@@ -104,7 +120,7 @@ Stores banking account information.
 Stores banking transaction history.
 
 - Transaction ID
-- Account ID (Foreign Key)
+- Account ID
 - Transaction Type
 - Amount
 - Transaction Date
@@ -112,135 +128,94 @@ Stores banking transaction history.
 
 ---
 
-## 📊 Business Questions Answered
+# 📈 Business Questions Answered
 
 - Customer distribution across cities
-- Distribution of account types
-- Credit vs Debit transaction analysis
-- Yearly transaction trends
-- Top spending customers
-- Average transaction amount by account type
-- City-wise transaction volume
-- Most frequently used banking services
-- Most active accounts
+- Account type distribution
+- Credit vs Debit transactions
+- Monthly transaction trends
+- Top customers by average balance
+- Transaction amount by city
+- Most common banking services
 - Dormant customers
+- Customer spending behavior
 
 ---
 
-## 📈 Key Business Insights
+# 📊 Power BI Dashboard
 
-- Customer distribution varies across cities, indicating differences in regional market presence.
-- Current accounts are the most commonly used account type in the generated dataset.
-- Debit transactions occur slightly more frequently than credit transactions.
-- Transaction activity has increased over time, showing higher banking engagement.
-- A small group of customers contributes a significant share of total spending.
-- Transaction volume differs by city, highlighting potential high-value markets.
-- Banking services such as cheque deposits, transfers, and salary credits are among the most frequently used.
-- Dormant customers can be targeted through customer retention campaigns.
+The project includes an interactive Power BI dashboard featuring:
 
----
-
-## 📷 Visualizations
-
-This repository contains multiple business dashboards and charts.
-
-**To view all generated visualizations, please visit the `images/` folder.**
-
-The repository includes visualizations such as:
+- KPI Cards
+  - Total Customers
+  - Total Accounts
+  - Total Transactions
+  - Average Transaction Amount
+  - Total Transaction Amount
 
 - Customer Distribution by City
-- Account Type Distribution
-- Credit vs Debit Transactions
-- Yearly Transaction Trend
-- Top 10 Customers by Total Spending
-- City-wise Transaction Volume
-- Most Frequently Used Banking Services
+
+- Top Banking Services
+
+- Transaction Amount by City
+
+- Credit vs Debit Distribution
+
+- Monthly Transaction Amount Trend
+
+- Top Customers by Average Balance
+
+Interactive slicers include:
+
+- Transaction Type
+- City
+- Account Type
+
+![Banking Dashboard](images/banking_analysis_dashboard.png)
+
+Static Python visualizations are available in the **images/** folder.
 
 ---
 
-## ▶️ How to Run
+# 📈 Business Insights
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/yourusername/Banking-Data-Analytics.git
-cd Banking-Data-Analytics
-```
-
-### 2. Create the PostgreSQL database
-
-```sql
-CREATE DATABASE banking_analytics;
-```
-
-### 3. Execute SQL scripts in order
-
-```
-01_create_tables.sql
-02_insert_customers.sql
-03_insert_accounts.sql
-04_insert_transactions.sql
-05_business_queries.sql
-```
-
-### 4. Install Python dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 5. Run the notebooks
-
-Execute the notebooks in the following order:
-
-```
-01_data_validation.ipynb
-02_business_analysis.ipynb
-```
+- Customer distribution varies across multiple cities, indicating regional differences in customer concentration.
+- Current accounts represent the largest share of all account types.
+- Debit transactions occur more frequently than credit transactions.
+- Monthly transaction activity varies over time, reflecting changing customer activity.
+- A small number of customers maintain significantly higher balances than others.
+- Certain cities contribute substantially higher transaction volumes.
+- Banking services such as Refund Credits, Cheque Deposits, and Salary Credits are among the most frequently used.
+- The dashboard enables dynamic filtering by city, account type, and transaction type.
 
 ---
 
-## 📌 Project Highlights
+# 💼 Skills Demonstrated
 
-- Normalized relational database design
-- SQL constraints and indexing
-- Synthetic banking dataset generation
-- Data validation using Python
-- Exploratory Data Analysis (EDA)
-- Business-focused SQL queries
-- Professional data visualizations
-- Actionable business recommendations
-
----
-
-## 🚀 Skills Demonstrated
-
-- SQL
 - PostgreSQL
+- SQL
 - Database Design
 - Relational Databases
 - Data Validation
 - Data Cleaning
-- Exploratory Data Analysis
+- Data Analysis
 - Business Analytics
 - Data Visualization
+- Dashboard Development
+- Power BI
 - Python
 - Pandas
 - NumPy
 - Matplotlib
-- Jupyter Notebook
 
 ---
 
-## 👩‍💻 Author
+# 👩‍💻 Author
 
 **Sumayya**
 
 B.Tech – Computer Science & Engineering (Big Data Analytics)
 
-GitHub: https://github.com/sumayyatabasum
-Linkedin: https://www.linkedin.com/in/sumayya-tabasum-shaik-68a9582a4/
+- GitHub:- https://github.com/sumayyatabasum
 
----
-
-## ⭐ If you found this project useful, consider giving it a star!
+- LinkedIn:- https://www.linkedin.com/in/sumayya-tabasum-shaik-68a9582a4/
